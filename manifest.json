@@ -3,7 +3,7 @@
   "name": "Garrison Good Luck Science School",
   "short_name": "GGL Science",
   "description": "Garrison Good Luck Science School management system",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#ffffff",
