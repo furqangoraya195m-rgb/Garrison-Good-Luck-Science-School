@@ -3,3 +3,83 @@
 @media(max-width:1050px){.stats-grid{grid-template-columns:repeat(2,1fr)}.form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two-col{grid-template-columns:1fr}}
 @media(max-width:700px){.school-identity{min-width:0;flex:1}.school-logo{width:43px;height:43px}.school-heading strong{font-size:13px;line-height:1.25}.school-heading span{font-size:11px}.topbar{padding:12px}.sidebar{position:fixed;z-index:30;left:-270px;top:0;bottom:0;transition:left .2s}.sidebar.open{left:0}.topbar{padding:14px 15px;justify-content:flex-start;flex-wrap:wrap}.mobile-menu{display:block}.top-actions{width:100%;margin-left:42px}.content{padding:17px 12px}.stats-grid{gap:9px}.stat-card{padding:13px}.stat-value{font-size:23px}.form-grid{grid-template-columns:1fr}.report-cards{grid-template-columns:1fr 1fr}footer{padding:12px}.top-actions .status-pill{display:none}}
 @media print{.sidebar,.topbar,.form-card,.toolbar,.actions,footer,.no-print{display:none!important}.content{padding:0;max-width:none}.panel{border:0;box-shadow:none}.print-only{display:block}body{background:#fff}}
+
+
+/* ===== GARRISON SCHOOL BLUE DESIGN - VERIFIED UPDATE ===== */
+body {
+  background:
+    linear-gradient(rgba(239,247,252,.78), rgba(239,247,252,.82)),
+    url("./school-campus-bg.png") center center / cover fixed no-repeat;
+}
+.topbar {
+  background: linear-gradient(110deg, #064b7b, #078fc4);
+  color: #fff;
+  border-bottom: 3px solid #e9bd58;
+  box-shadow: 0 3px 12px rgba(18,59,90,.15);
+  flex-wrap: wrap;
+}
+.school-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 260px;
+}
+.school-logo {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  background: #fff;
+  padding: 4px;
+  border-radius: 12px;
+  border: 2px solid #e9bd58;
+}
+.school-name {
+  color: #fff;
+  font-size: 19px;
+  font-weight: 800;
+}
+.school-tagline {
+  color: #d9efff;
+  font-size: 11px;
+  margin-top: 3px;
+}
+.current-page {
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  margin-top: 6px;
+}
+.top-actions .btn-light {
+  background: #fff;
+  color: #07558a;
+}
+.topbar .status-pill {
+  background: #e4fff1;
+  color: #087b50;
+}
+.field label {
+  color: #075e98;
+  font-size: 12px;
+  font-weight: 750;
+}
+.field input, .field select, .field textarea,
+.toolbar input, .toolbar select {
+  background: #fff;
+  border-color: #cbddeb;
+}
+th {
+  background: #e5f3fc;
+  color: #07558a;
+}
+footer {
+  background: #07558a;
+  color: #e4f2fc;
+  border-top: 2px solid #e9bd58;
+}
+@media (max-width:700px) {
+  body { background-attachment: scroll; }
+  .school-brand { min-width: 0; flex: 1; }
+  .school-name { font-size: 14px; }
+  .school-logo { width: 45px; height: 45px; }
+  .top-actions { margin-left: 0; }
+}
