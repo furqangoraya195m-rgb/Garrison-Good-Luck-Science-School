@@ -1,4 +1,4 @@
-const CACHE = "school-sms-v3";
+const CACHE = "school-sms-v4";
 
 const CORE = [
   "./",
