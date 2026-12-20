@@ -5,6 +5,7 @@ const CORE = [
   "./index.html",
   "./style.css",
   "./app.js",
+  "./sync/sync-manager.js",
   "./sw-register.js",
   "./manifest.json",
   "./icon-192.png",
