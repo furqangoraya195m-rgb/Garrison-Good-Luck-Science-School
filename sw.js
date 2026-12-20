@@ -1,9 +1,10 @@
-const CACHE = "school-sms-v5-design";
+const CACHE = "school-sms-v6-advanced-dashboard";
 
 const CORE = [
   "./",
   "./index.html",
   "./style.css",
+  "./school-campus-bg.png",
   "./app.js",
   "./sw-register.js",
   "./manifest.json",
