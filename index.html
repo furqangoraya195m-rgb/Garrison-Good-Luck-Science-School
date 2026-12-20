@@ -39,11 +39,21 @@
     <main class="main">
       <header class="topbar">
         <button class="mobile-menu" id="menuToggle" aria-label="Menu">☰</button>
-        <div class="school-identity">
-          <img class="school-logo" src="./icon-192.png" alt="Garrison Good Luck Science School monogram">
-          <div class="school-heading"><strong>Garrison Good Luck Science School</strong><span id="pageTitle">Dashboard</span></div>
+        <div class="school-brand">
+          <img src="./icon-192.png" alt="School Monogram" class="school-logo">
+          <div class="school-brand-text">
+            <div class="school-name">Garrison Good Luck Science School</div>
+            <div class="school-tagline">Learn • Grow • Excel</div>
+            <div class="current-page" id="pageTitle">Dashboard</div>
+          </div>
         </div>
-        <div class="top-actions"><span id="dbStatus" class="status-pill">Database starting…</span><button class="btn btn-light" id="cloudUploadBtn" type="button">Upload to Sheets</button><button class="btn btn-light" id="cloudDownloadBtn" type="button">Download from Sheets</button><button class="btn btn-light" id="backupBtn">Export Backup</button><label class="btn btn-light file-label">Import Backup<input id="restoreInput" type="file" accept="application/json"></label></div>
+        <div class="top-actions">
+          <span id="dbStatus" class="status-pill">Database starting…</span>
+          <button class="btn btn-light" id="cloudUploadBtn" type="button">Upload to Sheets</button>
+          <button class="btn btn-light" id="cloudDownloadBtn" type="button">Download from Sheets</button>
+          <button class="btn btn-light" id="backupBtn">Export Backup</button>
+          <label class="btn btn-light file-label">Import Backup<input id="restoreInput" type="file" accept="application/json"></label>
+        </div>
       </header>
       <section class="content" id="pageContent"><div class="loading">Loading school database…</div></section>
       <footer>School Management System <span>•</span> Offline data is stored in this browser on this device.</footer>
