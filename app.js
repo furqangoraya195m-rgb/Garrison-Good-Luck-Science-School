@@ -1,6 +1,6 @@
 (function(){
  const pages={
- dashboard:{title:"Dashboard",render:renderDashboard},
+dashboard:{title:"Dashboard",render:renderDashboard,init:()=>initDashboard()},
  teachers:{title:"Teacher Hiring",render:renderTeachers,init:()=>initTeachers()},
  students:{title:"Student Admission / Update",render:renderStudents,init:()=>initStudents()},
  subjects:{title:"Add Subjects",render:renderSubjects,init:()=>initAcademics("subjects")},
