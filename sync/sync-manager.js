@@ -11,12 +11,25 @@
       const callback = 'smsSyncCallback_' + Date.now() + '_' + Math.floor(Math.random() * 1000000);
       const script = document.createElement('script');
       const url = new URL(ENDPOINT);
-      Object.entries({...params, key: API_KEY, callback}).forEach(([k, v]) => url.searchParams.set(k, String(v)));
+      Object.entries({...params, key: API_KEY, callback, _ts: Date.now()}).forEach(([k, v]) => url.searchParams.set(k, String(v)));
       let timer;
-      window[callback] = data => { cleanup(); resolve(data); };
-      function cleanup() { clearTimeout(timer); delete window[callback]; script.remove(); }
-      script.onerror = () => { cleanup(); reject(new Error('Google Sheets se connection nahi ho saka. Endpoint/deployment check karein.')); };
-      timer = setTimeout(() => { cleanup(); reject(new Error('Google Sheets response timeout.')); }, 30000);
+      let settled = false;
+      function cleanup() {
+        if (timer) clearTimeout(timer);
+        delete window[callback];
+        script.onload = null;
+        script.onerror = null;
+        script.remove();
+      }
+      function finish(err, data) {
+        if (settled) return;
+        settled = true;
+        cleanup();
+        if (err) reject(err); else resolve(data);
+      }
+      window[callback] = data => finish(null, data);
+      script.onerror = () => finish(new Error('Google Apps Script se download response nahi mila. Web App deployment access aur /exec URL check karein.'));
+      timer = setTimeout(() => finish(new Error('Google Sheets download timeout. Apps Script mein Code.gs save karke Web App ko New version ke sath redeploy karein.')), 45000);
       script.src = url.toString();
       document.head.appendChild(script);
     });
@@ -68,20 +81,32 @@
     let total = 0;
     for (const store of SchoolDB.stores) {
       let offset = 0;
-      do {
-        const result = await jsonp({action:'pull', store, limit:BATCH_SIZE, offset});
-        if (!result || !result.ok) throw new Error((result && result.error) || 'Download failed for ' + store);
-        const records = result.records || [];
+      let pages = 0;
+      while (true) {
+        const result = await jsonp({action: 'pull', store, limit: BATCH_SIZE, offset});
+        if (!result || result.ok !== true) {
+          const detail = result && result.error ? result.error : 'Google Apps Script ne valid download response nahi diya.';
+          throw new Error(store + ': ' + detail + ' Agar Code.gs abhi update ki hai to Apps Script ko Deploy > Manage deployments > Edit > New version > Deploy karein.');
+        }
+        if (!Array.isArray(result.records)) throw new Error(store + ': Download response mein records list maujood nahi. Apps Script ki latest deployment check karein.');
+        const records = result.records;
         const active = [], deleted = [];
         records.forEach(rec => {
-          if (rec.deleted) deleted.push(String(rec.id));
-          else if (rec.payload && typeof rec.payload === 'object') active.push({...rec.payload, id:String(rec.id), createdAt:rec.createdAt || rec.payload.createdAt, updatedAt:rec.updatedAt || rec.payload.updatedAt, _syncStatus:'synced'});
+          if (!rec || rec.id == null) return;
+          if (rec.deleted === true || String(rec.deleted).toLowerCase() === 'true') deleted.push(String(rec.id));
+          else if (rec.payload && typeof rec.payload === 'object' && !Array.isArray(rec.payload)) {
+            active.push({...rec.payload, id: String(rec.id), createdAt: rec.createdAt || rec.payload.createdAt, updatedAt: rec.updatedAt || rec.payload.updatedAt, _syncStatus: 'synced'});
+          }
         });
         if (active.length) { await SchoolDB.bulkPut(store, active); total += active.length; }
         for (const id of deleted) await SchoolDB.remove(store, id);
-        offset = Number(result.nextOffset || (offset + records.length));
         if (!result.hasMore || records.length === 0) break;
-      } while (true);
+        const next = Number(result.nextOffset);
+        if (!Number.isFinite(next) || next <= offset) throw new Error(store + ': Download pagination response invalid. Apps Script Code.gs ki latest version deploy karein.');
+        offset = next;
+        pages++;
+        if (pages > 10000) throw new Error(store + ': Download stopped because the server pagination did not finish.');
+      }
     }
     return total;
   }
